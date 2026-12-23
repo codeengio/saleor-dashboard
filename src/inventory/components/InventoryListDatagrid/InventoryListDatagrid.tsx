@@ -29,6 +29,8 @@ interface InventoryListDatagridProps extends Pick<
   loading: boolean;
   /** The warehouse does not exist or its stock failed to load. */
   unavailable?: boolean;
+  /** Filters are applied, so an empty table means that nothing matches them. */
+  filtered?: boolean;
 }
 
 const noStocks: InventoryStock[] = [];
@@ -36,6 +38,7 @@ const noStocks: InventoryStock[] = [];
 export const InventoryListDatagrid = ({
   stocks = noStocks,
   unavailable = false,
+  filtered = false,
   disabled,
   settings,
   onUpdateListSettings,
@@ -91,6 +94,9 @@ export const InventoryListDatagrid = ({
     [getRowUrl, navigate, location],
   );
 
+  const noRowsMessage = filtered ? inventoryMessages.noMatches : inventoryMessages.noStock;
+  const emptyMessage = unavailable ? inventoryMessages.warehouseUnavailable : noRowsMessage;
+
   return (
     <DatagridChangeStateContext.Provider value={datagrid}>
       <Datagrid
@@ -104,9 +110,7 @@ export const InventoryListDatagrid = ({
         verticalBorder={false}
         rows={stocks.length}
         availableColumns={visibleColumns}
-        emptyText={intl.formatMessage(
-          unavailable ? inventoryMessages.warehouseUnavailable : inventoryMessages.noStock,
-        )}
+        emptyText={intl.formatMessage(emptyMessage)}
         getCellContent={getCellContent}
         getCellError={() => false}
         selectionActions={() => null}

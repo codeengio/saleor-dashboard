@@ -16,6 +16,7 @@ import { useCustomerAPIProvider } from "../API/providers/CustomerFilterAPIProvid
 import { useDiscountFilterAPIProvider } from "../API/providers/DiscountFiltersAPIProvider";
 import { useDraftOrderFilterAPIProvider } from "../API/providers/DraftOrderFilterAPIProvider";
 import { useGiftCardsFiltersAPIProvider } from "../API/providers/GiftCardsFilterAPIProvider";
+import { useInventoryFilterAPIProvider } from "../API/providers/InventoryFilterAPIProvider";
 import { useOrderFilterAPIProvider } from "../API/providers/OrderFilterAPIProvider";
 import { useProductFilterAPIProvider } from "../API/providers/ProductFilterAPIProvider";
 import { useProductTypesFilterAPIProvider } from "../API/providers/ProductTypesFilterAPIProvider";
@@ -29,6 +30,7 @@ import {
   STATIC_DISCOUNT_OPTIONS,
   STATIC_DRAFT_ORDER_OPTIONS,
   STATIC_GIFT_CARDS_OPTIONS,
+  STATIC_INVENTORY_OPTIONS,
   STATIC_ORDER_OPTIONS,
   STATIC_PRODUCT_OPTIONS,
   STATIC_PRODUCT_TYPES_OPTIONS,
@@ -339,6 +341,33 @@ export const ConditionalAttributesFilterProvider: FC<{
         containerState,
         filterWindow,
         queryApiType: QUERY_API_TYPES.ATTRIBUTE,
+      }}
+    >
+      {children}
+    </ConditionalFilterContext.Provider>
+  );
+};
+
+export const ConditionalInventoryFilterProvider: FC<{
+  locationSearch: string;
+  children: ReactNode;
+}> = ({ children, locationSearch }) => {
+  const apiProvider = useInventoryFilterAPIProvider();
+
+  const valueProvider = useUrlValueProvider(locationSearch, "inventory");
+  const leftOperandsProvider = useFilterLeftOperandsProvider(STATIC_INVENTORY_OPTIONS);
+  const containerState = useContainerState(valueProvider);
+  const filterWindow = useFilterWindow();
+
+  return (
+    <ConditionalFilterContext.Provider
+      value={{
+        apiProvider,
+        valueProvider,
+        leftOperandsProvider,
+        containerState,
+        filterWindow,
+        queryApiType: QUERY_API_TYPES.INVENTORY,
       }}
     >
       {children}

@@ -6,6 +6,7 @@ import { type FilterProviderType } from "../types";
 const NAVIGATION_QUERY_KEYS_BY_PROVIDER: Partial<Record<FilterProviderType, readonly string[]>> = {
   attributes: ["typeIds", "pageTypes"],
   customer: ["customerTypes"],
+  inventory: ["warehouse"],
 };
 
 const isNavigationQueryKey = (key: string, names: readonly string[]): boolean =>
@@ -62,9 +63,15 @@ export const getAttributeListNavigationQueryParams = (
 export const getNavigationQueryParams = (
   locationSearch: string,
   providerType: FilterProviderType,
-): Record<string, string[]> => {
+): Record<string, string | string[]> => {
   if (providerType === "attributes") {
     return getAttributeListNavigationQueryParams(locationSearch);
+  }
+
+  if (providerType === "inventory") {
+    const warehouse = new URLSearchParams(locationSearch).get("warehouse");
+
+    return warehouse ? { warehouse } : {};
   }
 
   const names = NAVIGATION_QUERY_KEYS_BY_PROVIDER[providerType];

@@ -64,4 +64,5 @@ export type FilterProviderType =
   | "product-types"
   | "staff-members"
   | "attributes"
-  | "category";
+  | "category"
+  | "inventory";

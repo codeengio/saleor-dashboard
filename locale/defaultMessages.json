@@ -8117,6 +8117,9 @@
     "context": "Savebar hint listing which dirty areas will persist on Save",
     "string": "Unsaved changes: {segments}"
   },
+  "PgJGHT": {
+    "string": "Available"
+  },
   "PgVXIr": {
     "context": "voucher toggle title: one redemption per customer email address",
     "string": "One use per email address"
@@ -15245,6 +15248,10 @@
     "context": "deprecation notice subtitle explaining the app keeps working",
     "string": "It still works, but the developer recommends migrating."
   },
+  "n4X8lk": {
+    "context": "inventory table, empty state when filters are applied",
+    "string": "No products match the filters"
+  },
   "n4wLTL": {
     "context": "create attribute dialog step two intro for product types",
     "string": "Add the choices merchants can pick from and set how this attribute behaves on products."
@@ -16362,6 +16369,9 @@
   "qUMJtL": {
     "context": "gift card resend dialog channel field label",
     "string": "Send from channel"
+  },
+  "qVGRIE": {
+    "string": "Quantity"
   },
   "qVT7rt": {
     "context": "Badge label showing number of errors",

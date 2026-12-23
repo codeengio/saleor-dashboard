@@ -8,6 +8,26 @@ import { leftOperatorsMessages } from "./intl";
 const staticFilterMessages: Partial<Record<string, MessageDescriptor>> = {
   ...leftOperatorsMessages,
   ...defineMessages({
+    Product: {
+      id: "x/ZVlU",
+      defaultMessage: "Product",
+    },
+    SKU: {
+      id: "k4brJy",
+      defaultMessage: "SKU",
+    },
+    Quantity: {
+      id: "qVGRIE",
+      defaultMessage: "Quantity",
+    },
+    Allocated: {
+      id: "+dDyb1",
+      defaultMessage: "Allocated",
+    },
+    Available: {
+      id: "PgJGHT",
+      defaultMessage: "Available",
+    },
     Status: {
       id: "tzMNF3",
       defaultMessage: "Status",

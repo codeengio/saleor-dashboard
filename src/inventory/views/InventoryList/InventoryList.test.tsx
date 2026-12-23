@@ -1,9 +1,13 @@
-import { useInventoryStocksQuery } from "@dashboard/graphql";
-import { inventoryStock } from "@dashboard/inventory/fixtures";
+import { MockedProvider } from "@apollo/client/testing";
+import { ConditionalInventoryFilterProvider } from "@dashboard/components/ConditionalFilter/context/provider";
+import { InventoryStocksDocument, useInventoryStocksQuery } from "@dashboard/graphql";
+import { inventoryStock, soldOutInventoryStock } from "@dashboard/inventory/fixtures";
 import { inventoryListUrl, type InventoryListUrlQueryParams } from "@dashboard/inventory/urls";
 import useWarehouseSearch from "@dashboard/searches/useWarehouseSearch";
 import Wrapper from "@test/wrapper";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { type ComponentProps } from "react";
 import { MemoryRouter } from "react-router-dom";
 
 import { InventoryList } from "./InventoryList";
@@ -41,14 +45,52 @@ const mockStocks = (result: { loading: boolean; data?: unknown }): void => {
   (useInventoryStocksQuery as jest.Mock).mockReturnValue(result);
 };
 
-const renderView = (params: InventoryListUrlQueryParams): ReturnType<typeof render> =>
-  render(
+const renderView = (
+  params: InventoryListUrlQueryParams,
+  batches: ComponentProps<typeof MockedProvider>["mocks"] = [],
+): ReturnType<typeof render> => {
+  const url = inventoryListUrl(params);
+
+  return render(
     <Wrapper>
-      <MemoryRouter>
-        <InventoryList params={params} />
-      </MemoryRouter>
+      <MockedProvider mocks={batches}>
+        <MemoryRouter initialEntries={[url]}>
+          <ConditionalInventoryFilterProvider locationSearch={url.split("?")[1] ?? ""}>
+            <InventoryList params={params} />
+          </ConditionalInventoryFilterProvider>
+        </MemoryRouter>
+      </MockedProvider>
     </Wrapper>,
   );
+};
+
+const getStocksBatch = (
+  node: typeof inventoryStock,
+  { after, endCursor }: { after?: string; endCursor?: string },
+): NonNullable<ComponentProps<typeof MockedProvider>["mocks"]>[number] => ({
+  request: {
+    query: InventoryStocksDocument,
+    variables: { warehouseId: "warehouse-1", first: 100, ...(after ? { after } : {}) },
+  },
+  result: {
+    data: {
+      warehouse: {
+        ...warehouses[0],
+        stocks: {
+          __typename: "StockCountableConnection",
+          edges: [{ __typename: "StockCountableEdge", node }],
+          pageInfo: {
+            __typename: "PageInfo",
+            endCursor: endCursor ?? null,
+            startCursor: null,
+            hasNextPage: !!endCursor,
+            hasPreviousPage: false,
+          },
+        },
+      },
+    },
+  },
+});
 
 describe("InventoryList", () => {
   beforeEach(() => {
@@ -126,5 +168,60 @@ describe("InventoryList", () => {
     // Assert
     expect(screen.getByTestId("inventory-no-warehouses")).toBeInTheDocument();
     expect(screen.queryByTestId("inventory-datagrid")).not.toBeInTheDocument();
+  });
+
+  it("filters the complete stock of the warehouse, not only the first batch", async () => {
+    // Arrange
+    mockWarehouses(warehouses);
+    mockStocks({ loading: false });
+
+    const params = { warehouse: "warehouse-1", 0: { "s4.stockAvailable": "0" } };
+
+    // Act
+    renderView(params, [
+      getStocksBatch(inventoryStock, { endCursor: "cursor-1" }),
+      getStocksBatch(soldOutInventoryStock, { after: "cursor-1" }),
+    ]);
+
+    // Assert
+    expect(await screen.findByText("1 rows")).toBeInTheDocument();
+    expect(useInventoryStocksQuery).not.toHaveBeenCalledWith(
+      expect.objectContaining({ skip: false }),
+    );
+  });
+
+  it("explains when nothing matches the filters", async () => {
+    // Arrange
+    mockWarehouses(warehouses);
+    mockStocks({ loading: false });
+
+    // Act
+    renderView({ warehouse: "warehouse-1", ...{ 0: { "s6.stockSku": "missing" } } }, [
+      getStocksBatch(inventoryStock, {}),
+    ]);
+
+    // Assert
+    expect(await screen.findByText("No products match the filters")).toBeInTheDocument();
+  });
+
+  it("keeps the filters and returns to the first page when the warehouse changes", async () => {
+    // Arrange
+    mockWarehouses(warehouses);
+    mockStocks({ loading: false });
+
+    const filter = { 0: { "s6.stockSku": "lash" } };
+
+    renderView({ warehouse: "warehouse-1", after: "19", ...filter }, [
+      getStocksBatch(inventoryStock, {}),
+    ]);
+
+    // Act
+    await userEvent.click(screen.getByRole("combobox"));
+    await userEvent.click(await screen.findByText("Storage"));
+
+    // Assert
+    expect(mockNavigate).toHaveBeenLastCalledWith(
+      inventoryListUrl({ warehouse: "warehouse-2", ...filter }),
+    );
   });
 });

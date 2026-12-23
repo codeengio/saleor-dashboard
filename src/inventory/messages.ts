@@ -41,6 +41,11 @@ export const inventoryMessages = defineMessages({
     defaultMessage: "No products are stocked in this warehouse",
     description: "inventory table, empty state",
   },
+  noMatches: {
+    id: "n4X8lk",
+    defaultMessage: "No products match the filters",
+    description: "inventory table, empty state when filters are applied",
+  },
   warehouseUnavailable: {
     id: "jdZ4Bi",
     defaultMessage:

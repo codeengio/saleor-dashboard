@@ -45,3 +45,7 @@ export const Empty: Story = {
 export const Unavailable: Story = {
   args: { stocks: [], unavailable: true },
 };
+
+export const NoMatches: Story = {
+  args: { stocks: [], filtered: true },
+};

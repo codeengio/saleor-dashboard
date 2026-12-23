@@ -126,4 +126,21 @@ describe("navigationQueryParams", () => {
     expect(tokens).toEqual([]);
     expect(filterValues).toEqual([]);
   });
+
+  it("should keep the selected warehouse out of inventory filters and in the URL", () => {
+    // Arrange
+    const locationSearch = `?${stringify({ 0: { "s0.stockSku": "LASH-9" }, warehouse: "V2FyZTox==" })}`;
+    const params = new URLSearchParams(locationSearch);
+
+    // Act
+    stripNavigationQueryParams(params, "inventory");
+
+    // Assert
+    const tokens = new TokenArray(params.toString()).asFlatArray();
+
+    expect(tokens.map(token => token.name)).toEqual(["stockSku"]);
+    expect(getNavigationQueryParams(locationSearch, "inventory")).toEqual({
+      warehouse: "V2FyZTox==",
+    });
+  });
 });

@@ -63,6 +63,8 @@ export const QUERY_API_TYPES = {
   // TODO: Categories should use WHERE filter
   // cannot be used because it's missing `search` input
   CATEGORY: QueryApiType.FILTER,
+  // Applied in the browser: the API can't filter the stock of a warehouse
+  INVENTORY: QueryApiType.FILTER,
 } as const;
 
 const productFilterDefinitionResolver = new FilterQueryVarsBuilderResolver([

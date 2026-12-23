@@ -1,6 +1,8 @@
+import { iconSize, iconStrokeWidth } from "@dashboard/components/icons";
 import { type WarehouseFragment } from "@dashboard/graphql";
 import { inventoryMessages } from "@dashboard/inventory/messages";
 import { Box, DynamicCombobox, type Option } from "@saleor/macaw-ui-next";
+import { Warehouse } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 
@@ -26,6 +28,7 @@ export const WarehousePicker = ({
   onLoadMore,
 }: WarehousePickerProps): ReactNode => {
   const intl = useIntl();
+  const label = intl.formatMessage(inventoryMessages.warehousePickerLabel);
   const isInputCleared = useRef(false);
   const [resetCount, setResetCount] = useState(0);
 
@@ -43,11 +46,22 @@ export const WarehousePicker = ({
         key={resetCount}
         data-test-id="inventory-warehouse-picker"
         size="small"
-        label={intl.formatMessage(inventoryMessages.warehousePickerLabel)}
+        placeholder={label}
         disabled={disabled}
         loading={loading}
         options={warehouses.map(toOption)}
         value={selectedWarehouse ? toOption(selectedWarehouse) : null}
+        startAdornment={() => (
+          <Box display="flex" alignItems="center" height="100%" marginRight={2}>
+            <Warehouse
+              role="img"
+              aria-label={label}
+              size={iconSize.small}
+              strokeWidth={iconStrokeWidth}
+              color="var(--mu-colors-text-default2)"
+            />
+          </Box>
+        )}
         onChange={option => {
           isInputCleared.current = option === null;
 

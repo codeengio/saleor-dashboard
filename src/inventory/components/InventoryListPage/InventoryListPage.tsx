@@ -1,3 +1,7 @@
+import {
+  ExpressionFilterPanel,
+  ExpressionFilters,
+} from "@dashboard/components/AppLayout/ListFilters/components/ExpressionFilters";
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { DashboardCard } from "@dashboard/components/Card";
 import { ListPageLayout } from "@dashboard/components/Layouts/List/Root";
@@ -46,8 +50,12 @@ export const InventoryListPage = ({
           </Box>
         ) : (
           <>
-            <Box paddingX={6} paddingBottom={2}>
-              <WarehousePicker {...picker} />
+            <Box display="flex" flexDirection="column" gap={3} paddingX={6} paddingBottom={2}>
+              <Box display="flex" alignItems="center" gap={4}>
+                <ExpressionFilters />
+                <WarehousePicker {...picker} />
+              </Box>
+              <ExpressionFilterPanel />
             </Box>
             <InventoryListDatagrid {...datagrid} />
           </>

@@ -1,3 +1,4 @@
+import { ConditionalInventoryFilterProvider } from "@dashboard/components/ConditionalFilter/context/provider";
 import { Route } from "@dashboard/components/Router";
 import { WindowTitle } from "@dashboard/components/WindowTitle";
 import { sectionNames } from "@dashboard/intl";
@@ -12,7 +13,11 @@ import { InventoryList } from "./views/InventoryList/InventoryList";
 const InventoryListRoute = ({ location }: RouteComponentProps): ReactNode => {
   const params: InventoryListUrlQueryParams = parseQs(location.search.substring(1));
 
-  return <InventoryList params={params} />;
+  return (
+    <ConditionalInventoryFilterProvider locationSearch={location.search}>
+      <InventoryList params={params} />
+    </ConditionalInventoryFilterProvider>
+  );
 };
 
 const InventorySection = (): ReactNode => {

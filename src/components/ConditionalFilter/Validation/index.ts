@@ -7,6 +7,9 @@ const VALIDATORS = {
   NUMERIC: validateFilterElementToBeNumeric,
   price: validateFilterElementToBeNumeric,
   metadata: validateMetadataFilterElement,
+  stockQuantity: validateFilterElementToBeNumeric,
+  stockAllocated: validateFilterElementToBeNumeric,
+  stockAvailable: validateFilterElementToBeNumeric,
 } as Record<string, ValidateFn>;
 
 const toValidated = (

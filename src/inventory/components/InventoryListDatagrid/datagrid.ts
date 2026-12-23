@@ -2,6 +2,7 @@ import { readonlyTextCell, thumbnailCell } from "@dashboard/components/Datagrid/
 import { type AvailableColumn } from "@dashboard/components/Datagrid/types";
 import { inventoryMessages } from "@dashboard/inventory/messages";
 import { type InventoryStock } from "@dashboard/inventory/types";
+import { getAvailableQuantity, getProductName } from "@dashboard/inventory/utils";
 import { type GridCell, type Item, type TextCell } from "@glideapps/glide-data-grid";
 import { type ThemeTokensValues } from "@saleor/macaw-ui-next";
 import { type IntlShape } from "react-intl";
@@ -42,25 +43,21 @@ export const inventoryListStaticColumnsAdapter = (
   },
 ];
 
-/** Products without options usually have one variant named like the product. */
-const getProductName = ({ name, product }: InventoryStock["productVariant"]): string =>
-  name && name !== product.name ? `${product.name} (${name})` : product.name;
-
 const rightAlignedCell = (value: string, textColor?: string): TextCell => ({
   ...readonlyTextCell(value, true, "normal", textColor ? { textDark: textColor } : undefined),
   contentAlign: "right",
 });
 
 const getAvailableCell = (
-  { quantity, quantityAllocated, productVariant }: InventoryStock,
+  stock: InventoryStock,
   intl: IntlShape,
   colors: ThemeTokensValues["colors"],
 ): TextCell => {
-  if (!productVariant.trackInventory) {
+  const available = getAvailableQuantity(stock);
+
+  if (available === null) {
     return rightAlignedCell(intl.formatMessage(inventoryMessages.notTracked), colors.text.default2);
   }
-
-  const available = quantity - quantityAllocated;
 
   return rightAlignedCell(
     intl.formatNumber(available),

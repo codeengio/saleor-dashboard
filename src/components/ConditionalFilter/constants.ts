@@ -305,6 +305,33 @@ export const STATIC_CONDITIONS = {
     { type: "combobox", label: "is", value: "input-1" },
     { type: "multiselect", label: "in", value: "input-2" },
   ],
+  // Prefixed, because product attributes with a slug such as "quantity" share this namespace.
+  stockProduct: [
+    { type: "text", label: "contains", value: "input-1" },
+    { type: "text", label: "is", value: "input-2" },
+  ],
+  stockSku: [
+    { type: "text", label: "contains", value: "input-1" },
+    { type: "text", label: "is", value: "input-2" },
+  ],
+  stockQuantity: [
+    { type: "number", label: "is", value: "input-1" },
+    { type: "number", label: "lower", value: "input-2" },
+    { type: "number", label: "greater", value: "input-3" },
+    { type: "number.range", label: "between", value: "input-4" },
+  ],
+  stockAllocated: [
+    { type: "number", label: "is", value: "input-1" },
+    { type: "number", label: "lower", value: "input-2" },
+    { type: "number", label: "greater", value: "input-3" },
+    { type: "number.range", label: "between", value: "input-4" },
+  ],
+  stockAvailable: [
+    { type: "number", label: "is", value: "input-1" },
+    { type: "number", label: "lower", value: "input-2" },
+    { type: "number", label: "greater", value: "input-3" },
+    { type: "number.range", label: "between", value: "input-4" },
+  ],
 };
 
 export const CONSTRAINTS = {
@@ -899,6 +926,44 @@ export const STATIC_CATEGORY_OPTIONS: LeftOperand[] = [
   },
 ];
 
+export const STATIC_INVENTORY_OPTIONS: LeftOperand[] = [
+  {
+    value: "stockProduct",
+    label: "Product",
+    type: "stockProduct",
+    slug: "stockProduct",
+    maxOccurrences: 1,
+  },
+  {
+    value: "stockSku",
+    label: "SKU",
+    type: "stockSku",
+    slug: "stockSku",
+    maxOccurrences: 1,
+  },
+  {
+    value: "stockQuantity",
+    label: "Quantity",
+    type: "stockQuantity",
+    slug: "stockQuantity",
+    maxOccurrences: 1,
+  },
+  {
+    value: "stockAllocated",
+    label: "Allocated",
+    type: "stockAllocated",
+    slug: "stockAllocated",
+    maxOccurrences: 1,
+  },
+  {
+    value: "stockAvailable",
+    label: "Available",
+    type: "stockAvailable",
+    slug: "stockAvailable",
+    maxOccurrences: 1,
+  },
+];
+
 export const STATIC_OPTIONS = [
   ...STATIC_PRODUCT_OPTIONS,
   ...STATIC_DISCOUNT_OPTIONS,
@@ -913,6 +978,7 @@ export const STATIC_OPTIONS = [
   ...STAFF_MEMBER_OPTIONS,
   ...STATIC_ATTRIBUTES_OPTIONS,
   ...STATIC_CATEGORY_OPTIONS,
+  ...STATIC_INVENTORY_OPTIONS,
 ];
 
 export const ATTRIBUTE_INPUT_TYPE_CONDITIONS = {

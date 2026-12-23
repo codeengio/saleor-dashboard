@@ -4,7 +4,8 @@ import { getAttributeInputType } from "../constants";
 import { type ConditionSelected } from "../FilterElement/ConditionSelected";
 import { slugFromConditionValue } from "../FilterElement/ConditionValue";
 
-const CONDITIONS = ["is", "equals", "in", "between", "lower", "greater"];
+// URLs store the index, so only append here: reordering breaks saved links and presets.
+const CONDITIONS = ["is", "equals", "in", "between", "lower", "greater", "contains"];
 
 const PRODUCT_STATICS = [
   "category",

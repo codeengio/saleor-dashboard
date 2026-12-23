@@ -1,4 +1,6 @@
+import { useConditionalFilterContext } from "@dashboard/components/ConditionalFilter/context/consumer";
 import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
+import { DEFAULT_INITIAL_PAGINATION_DATA } from "@dashboard/config";
 import useListSettings from "@dashboard/hooks/useListSettings";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { usePaginationReset } from "@dashboard/hooks/usePaginationReset";
@@ -18,21 +20,24 @@ interface InventoryListProps {
 export const InventoryList = ({ params }: InventoryListProps): ReactNode => {
   const navigate = useNavigator();
   const { trackEvent } = useAnalytics();
+  const { valueProvider } = useConditionalFilterContext();
   const { settings, updateListSettings } = useListSettings(ListViews.INVENTORY_LIST);
 
   usePaginationReset(inventoryListUrl, params, settings.rowNumber);
 
   const { warehouses, isShopWithoutWarehouses, ...warehouseSearch } = useInventoryWarehouses();
-  const { warehouse, stocks, unavailable, loading, paginationValues } = useInventoryStocks({
-    params,
-    rowNumber: settings.rowNumber,
-  });
+  const { warehouse, stocks, filtered, unavailable, loading, paginationValues } =
+    useInventoryStocks({
+      params,
+      filterContainer: valueProvider.value,
+      rowNumber: settings.rowNumber,
+    });
   const firstWarehouseId = warehouses[0]?.id;
 
   useEffect(
     function selectFirstWarehouseByDefault() {
       if (!params.warehouse && firstWarehouseId) {
-        navigate(inventoryListUrl({ warehouse: firstWarehouseId }), { replace: true });
+        navigate(inventoryListUrl({ ...params, warehouse: firstWarehouseId }), { replace: true });
       }
     },
     [params.warehouse, firstWarehouseId],
@@ -40,7 +45,9 @@ export const InventoryList = ({ params }: InventoryListProps): ReactNode => {
 
   const handleWarehouseChange = (warehouseId: string): void => {
     trackEvent("inventory_warehouse_changed");
-    navigate(inventoryListUrl({ warehouse: warehouseId }));
+    navigate(
+      inventoryListUrl({ ...params, ...DEFAULT_INITIAL_PAGINATION_DATA, warehouse: warehouseId }),
+    );
   };
 
   return (
@@ -59,6 +66,7 @@ export const InventoryList = ({ params }: InventoryListProps): ReactNode => {
           stocks,
           loading: !stocks,
           unavailable,
+          filtered,
           disabled: loading,
           settings,
           onUpdateListSettings: updateListSettings,
