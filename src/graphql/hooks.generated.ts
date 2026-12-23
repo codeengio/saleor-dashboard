@@ -13478,6 +13478,71 @@ export function useCustomerGiftCardListLazyQuery(baseOptions?: ApolloReactHooks.
 export type CustomerGiftCardListQueryHookResult = ReturnType<typeof useCustomerGiftCardListQuery>;
 export type CustomerGiftCardListLazyQueryHookResult = ReturnType<typeof useCustomerGiftCardListLazyQuery>;
 export type CustomerGiftCardListQueryResult = Apollo.QueryResult<Types.CustomerGiftCardListQuery, Types.CustomerGiftCardListQueryVariables>;
+export const InventoryStocksDocument = gql`
+    query InventoryStocks($warehouseId: ID!, $first: Int, $after: String, $last: Int, $before: String) {
+  warehouse(id: $warehouseId) {
+    ...Warehouse
+    stocks(first: $first, after: $after, last: $last, before: $before) {
+      edges {
+        node {
+          id
+          quantity
+          quantityAllocated
+          productVariant {
+            id
+            name
+            sku
+            trackInventory
+            product {
+              id
+              name
+              thumbnail(size: 64) {
+                url
+              }
+            }
+          }
+        }
+      }
+      pageInfo {
+        ...PageInfo
+      }
+    }
+  }
+}
+    ${WarehouseFragmentDoc}
+${PageInfoFragmentDoc}`;
+
+/**
+ * __useInventoryStocksQuery__
+ *
+ * To run a query within a React component, call `useInventoryStocksQuery` and pass it any options that fit your needs.
+ * When your component renders, `useInventoryStocksQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useInventoryStocksQuery({
+ *   variables: {
+ *      warehouseId: // value for 'warehouseId'
+ *      first: // value for 'first'
+ *      after: // value for 'after'
+ *      last: // value for 'last'
+ *      before: // value for 'before'
+ *   },
+ * });
+ */
+export function useInventoryStocksQuery(baseOptions: ApolloReactHooks.QueryHookOptions<Types.InventoryStocksQuery, Types.InventoryStocksQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<Types.InventoryStocksQuery, Types.InventoryStocksQueryVariables>(InventoryStocksDocument, options);
+      }
+export function useInventoryStocksLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.InventoryStocksQuery, Types.InventoryStocksQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<Types.InventoryStocksQuery, Types.InventoryStocksQueryVariables>(InventoryStocksDocument, options);
+        }
+export type InventoryStocksQueryHookResult = ReturnType<typeof useInventoryStocksQuery>;
+export type InventoryStocksLazyQueryHookResult = ReturnType<typeof useInventoryStocksLazyQuery>;
+export type InventoryStocksQueryResult = Apollo.QueryResult<Types.InventoryStocksQuery, Types.InventoryStocksQueryVariables>;
 export const PageTypeUpdateDocument = gql`
     mutation PageTypeUpdate($id: ID!, $input: PageTypeUpdateInput!) {
   pageTypeUpdate(id: $id, input: $input) {

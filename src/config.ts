@@ -108,6 +108,7 @@ export interface AppListViewSettings {
   [ListViews.WEBHOOK_LIST]: ListSettings;
   [ListViews.TRANSLATION_ATTRIBUTE_VALUE_LIST]: ListSettings;
   [ListViews.GIFT_CARD_LIST]: ListSettings;
+  [ListViews.INVENTORY_LIST]: ListSettings;
   [ListViews.ORDER_DETAILS_LIST]: OrderDetailsListSettings;
   [ListViews.ORDER_LINE_MATRIX_LIST]: ListSettings;
   [ListViews.ORDER_DRAFT_DETAILS_LIST]: ListSettings;
@@ -215,6 +216,10 @@ export const defaultListSettings: AppListViewSettings = {
   [ListViews.GIFT_CARD_LIST]: {
     rowNumber: PAGINATE_BY,
     columns: ["giftCardCode", "status", "tag", "product", "assignedTo", "balance"],
+  },
+  [ListViews.INVENTORY_LIST]: {
+    rowNumber: PAGINATE_BY,
+    columns: ["product", "sku", "quantity", "allocated", "available"],
   },
   [ListViews.ORDER_DETAILS_LIST]: {
     rowNumber: PAGINATE_BY,

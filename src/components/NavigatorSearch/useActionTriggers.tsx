@@ -7,6 +7,7 @@ import { useFeedbackSurvey } from "@dashboard/components/Sidebar/user/useFeedbac
 import { customerAddPath, customerListUrl } from "@dashboard/customers/urls";
 import { saleAddUrl, saleListUrl, voucherAddUrl, voucherListUrl } from "@dashboard/discounts/urls";
 import { ExtensionsUrls } from "@dashboard/extensions/urls";
+import { inventoryListUrl } from "@dashboard/inventory/urls";
 import { pageCreateUrl, pageListUrl } from "@dashboard/modeling/urls";
 import { pageTypeAddPath, pageTypeListUrl } from "@dashboard/modelTypes/urls";
 import { orderListUrl } from "@dashboard/orders/urls";
@@ -135,6 +136,10 @@ const allMessages = defineMessages({
   installExtensionFromManifest: {
     defaultMessage: "Install extension from manifest",
     id: "mvVmbJ",
+  },
+  gotoInventory: {
+    defaultMessage: "Go to inventory",
+    id: "+ad7Dg",
   },
   gotoProductTypes: {
     defaultMessage: "Go to product types",
@@ -326,6 +331,20 @@ const allActions: TriggerDescriptor[] = [
       <Box onClick={onClick}>
         <ActionLinkItem href={productListUrl()}>
           <FormattedMessage id="lTrKHs" defaultMessage="Go to products" />
+        </ActionLinkItem>
+      </Box>
+    ),
+  },
+  {
+    section: {
+      id: "7NFfmz",
+      defaultMessage: "Products",
+    },
+    name: allMessages.gotoInventory,
+    Component: ({ onClick }) => (
+      <Box onClick={onClick}>
+        <ActionLinkItem href={inventoryListUrl()}>
+          <FormattedMessage {...allMessages.gotoInventory} />
         </ActionLinkItem>
       </Box>
     ),

@@ -35,6 +35,7 @@ import { OrdersIcon } from "@dashboard/icons/Orders";
 import { ProductsIcon } from "@dashboard/icons/Products";
 import { TranslationsIcon } from "@dashboard/icons/Translations";
 import { commonMessages, sectionNames } from "@dashboard/intl";
+import { inventoryListUrl } from "@dashboard/inventory/urls";
 import { pageListPath } from "@dashboard/modeling/urls";
 import { pageTypeListUrl } from "@dashboard/modelTypes/urls";
 import { messages as navigationPinMessages } from "@dashboard/navigationPins/constants";
@@ -172,6 +173,13 @@ export function useMenuStructure() {
           label: intl.formatMessage(sectionNames.products),
           id: "products",
           url: productListUrl(),
+          permissions: [PermissionEnum.MANAGE_PRODUCTS],
+          type: "item",
+        },
+        {
+          label: intl.formatMessage(sectionNames.inventory),
+          id: "inventory",
+          url: inventoryListUrl(),
           permissions: [PermissionEnum.MANAGE_PRODUCTS],
           type: "item",
         },

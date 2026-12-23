@@ -533,6 +533,11 @@ export const sectionNames = defineMessages({
     defaultMessage: "Gift Cards",
     description: "gift cards section name",
   },
+  inventory: {
+    id: "VMnEk5",
+    defaultMessage: "Inventory",
+    description: "inventory section name",
+  },
   home: {
     id: "4JW9iJ",
     defaultMessage: "Home",

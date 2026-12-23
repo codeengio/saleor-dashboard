@@ -165,6 +165,7 @@ export interface AnalyticsEventMap {
     action: "deleted" | "saved" | "selected" | "updated";
     preset_kind: "built_in" | "custom";
   };
+  inventory_warehouse_changed: undefined;
   navigation_pin_changed: NavigationPinChangedProperties;
   navigation_pin_opened: {
     scope: "organization" | "user";

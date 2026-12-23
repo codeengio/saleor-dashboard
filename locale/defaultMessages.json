@@ -175,6 +175,9 @@
   "+a+2ug": {
     "string": "Members"
   },
+  "+ad7Dg": {
+    "string": "Go to inventory"
+  },
   "+ahkGr": {
     "context": "section header",
     "string": "Customer details"
@@ -3044,6 +3047,10 @@
   "8a7vg2": {
     "string": "Staff member invited"
   },
+  "8aBC+S": {
+    "context": "inventory table, column header, quantity minus allocated",
+    "string": "Available"
+  },
   "8aZT0W": {
     "context": "Save composition segment for warehouse name and email",
     "string": "general"
@@ -3745,6 +3752,10 @@
     "context": "Short merchant-facing tooltip for OrderSettings.allowUnpaidOrders (avoid GraphQL mutation names)",
     "string": "Lets checkout finish and create an order before payment fully covers the total."
   },
+  "Ay/Gml": {
+    "context": "inventory page, label of the warehouse picker",
+    "string": "Warehouse"
+  },
   "AyQkmp": {
     "string": "Sorting by this column is not available"
   },
@@ -3885,6 +3896,10 @@
   "BM1JiJ": {
     "context": "error message",
     "string": "This order cannot be cancelled"
+  },
+  "BMJ0mO": {
+    "context": "inventory table, shown instead of available when inventory tracking is off",
+    "string": "Not tracked"
   },
   "BNCw3g": {
     "context": "voucher redemptions status when its usage limit is used up",
@@ -8797,6 +8812,10 @@
     "context": "grant refund table, column header",
     "string": "Quantity"
   },
+  "S5UMIK": {
+    "context": "inventory table, empty state",
+    "string": "No products are stocked in this warehouse"
+  },
   "S6W6FM": {
     "string": "You are not allowed to perform this action."
   },
@@ -9468,6 +9487,10 @@
   "UE9zNR": {
     "string": "Recent Searches"
   },
+  "UFzTSR": {
+    "context": "inventory page, shown when the shop has no warehouses",
+    "string": "There are no warehouses yet. Create one in {link}."
+  },
   "UGUTLP": {
     "context": "bulk publish confirm stock all warehouses detail",
     "string": "Applies to {productCount, plural, one {# product} other {# products}} in all assigned warehouses"
@@ -9789,6 +9812,10 @@
     "context": "settings search alias",
     "string": "mark as paid"
   },
+  "VMnEk5": {
+    "context": "inventory section name",
+    "string": "Inventory"
+  },
   "VNHzIF": {
     "context": "attribute input type field in embedded create form",
     "string": "Input type"
@@ -9838,6 +9865,10 @@
   "VSj89H": {
     "context": "fulfill button label",
     "string": "Fulfill anyway"
+  },
+  "VUigK+": {
+    "context": "inventory table, column header",
+    "string": "SKU"
   },
   "VWW8dR": {
     "context": "staff order confirmation recipients section description",
@@ -11436,6 +11467,10 @@
   },
   "aggaJg": {
     "string": "This attribute has already been assigned to this product type"
+  },
+  "aghZou": {
+    "context": "inventory table, column header, items reserved for unfulfilled orders",
+    "string": "Allocated"
   },
   "aheQdn": {
     "string": "Last Name"
@@ -13086,6 +13121,10 @@
     "context": "page content",
     "string": "Content"
   },
+  "gNd2t5": {
+    "context": "inventory table, column header, all items held in the warehouse",
+    "string": "Quantity"
+  },
   "gNm1li": {
     "context": "Refunded transaction amount, data display header",
     "string": "Refunded"
@@ -14113,6 +14152,10 @@
   "jd/LWa": {
     "string": "Voucher applies to all countries"
   },
+  "jdZ4Bi": {
+    "context": "inventory table, shown when the warehouse does not exist or failed to load",
+    "string": "Couldn't load stock for this warehouse. Select another warehouse or try again."
+  },
   "jfUa3u": {
     "context": "warehouse channels assign success",
     "string": "{count, plural, one {Added to # channel} other {Added to # channels}}"
@@ -14926,6 +14969,10 @@
   "m3tAcs": {
     "context": "Save composition segment for shipping zone name and description",
     "string": "general"
+  },
+  "m5/muw": {
+    "context": "inventory table, column header",
+    "string": "Product"
   },
   "m66R1V": {
     "context": "hint below tax class selector",

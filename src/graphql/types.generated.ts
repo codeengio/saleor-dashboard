@@ -13121,6 +13121,17 @@ export type CustomerGiftCardListQueryVariables = Exact<{
 
 export type CustomerGiftCardListQuery = { __typename: 'Query', user: { __typename: 'User', id: string, giftCards: { __typename: 'GiftCardCountableConnection', edges: Array<{ __typename: 'GiftCardCountableEdge', node: { __typename: 'GiftCard', id: string, last4CodeChars: string, expiryDate: string | null, isActive: boolean, currentBalance: { __typename: 'Money', amount: number, currency: string } } }> } | null } | null };
 
+export type InventoryStocksQueryVariables = Exact<{
+  warehouseId: Scalars['ID']['input'];
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type InventoryStocksQuery = { __typename: 'Query', warehouse: { __typename: 'Warehouse', id: string, name: string, stocks: { __typename: 'StockCountableConnection', edges: Array<{ __typename: 'StockCountableEdge', node: { __typename: 'Stock', id: string, quantity: number, quantityAllocated: number, productVariant: { __typename: 'ProductVariant', id: string, name: string, sku: string | null, trackInventory: boolean, product: { __typename: 'Product', id: string, name: string, thumbnail: { __typename: 'Image', url: string } | null } } } }>, pageInfo: { __typename: 'PageInfo', endCursor: string | null, hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null } } | null } | null };
+
 export type PageTypeUpdateMutationVariables = Exact<{
   id: Scalars['ID']['input'];
   input: PageTypeUpdateInput;

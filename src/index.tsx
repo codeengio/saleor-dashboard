@@ -8,6 +8,7 @@ import { AppExtensionPopupProvider } from "@dashboard/extensions/components/AppE
 import { ExtensionsPaths, extensionsSection } from "@dashboard/extensions/urls";
 import { PermissionEnum } from "@dashboard/graphql";
 import useAppState from "@dashboard/hooks/useAppState";
+import { inventoryListPath } from "@dashboard/inventory/urls";
 import { pageListPath } from "@dashboard/modeling/urls";
 import { modelTypesPath } from "@dashboard/modelTypes/urls";
 import { notificationsSettingsPath } from "@dashboard/notificationsSettings/urls";
@@ -84,6 +85,7 @@ const ExtensionsSection = lazy(() =>
   import("./extensions").then(m => ({ default: m.ExtensionsSection })),
 );
 const GiftCardSection = lazy(() => import("./giftCards"));
+const InventorySection = lazy(() => import("./inventory"));
 const PageSection = lazy(() => import("./modeling"));
 const PageTypesSection = lazy(() => import("./modelTypes"));
 const CustomerTypesSection = lazy(() => import("./customerTypes"));
@@ -376,6 +378,11 @@ const Routes = () => {
                         permissions={[]}
                         path={extensionsSection}
                         component={ExtensionsSection}
+                      />
+                      <SectionRoute
+                        permissions={[PermissionEnum.MANAGE_PRODUCTS]}
+                        path={inventoryListPath}
+                        component={InventorySection}
                       />
                       <SectionRoute
                         permissions={[PermissionEnum.MANAGE_PRODUCTS]}
