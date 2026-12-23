@@ -4,6 +4,7 @@ import { useExtensions } from "@dashboard/extensions/hooks/useExtensions";
 import { type CustomerDetailsQuery, PermissionEnum } from "@dashboard/graphql";
 import Wrapper from "@test/wrapper";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 
 import { customer } from "../../fixtures";
@@ -89,19 +90,23 @@ const mockGetExtensionsItemsForCustomerDetails = getExtensionsItemsForCustomerDe
 const getInputByTestId = (testId: string): HTMLInputElement =>
   screen.getByTestId(testId) as HTMLInputElement;
 
-const renderPage = () =>
+const renderPage = ({
+  isConfirmed = true,
+  onVerify = jest.fn(),
+}: { isConfirmed?: boolean; onVerify?: () => void } = {}) =>
   render(
     <Wrapper>
       <MemoryRouter>
         <CustomerDetailsPage
           customerId="VXNlcjoy"
-          customer={customer as CustomerDetailsQuery["user"]}
+          customer={{ ...customer, isConfirmed } as CustomerDetailsQuery["user"]}
           disabled={false}
           errors={[]}
           saveButtonBar="default"
           onSubmit={jest.fn()}
           onDelete={jest.fn()}
           onActivateToggle={jest.fn()}
+          onVerify={onVerify}
           onShowMetadata={jest.fn()}
         />
       </MemoryRouter>
@@ -135,6 +140,27 @@ describe("CustomerDetailsPage", () => {
 
       // Assert
       expect(screen.getByTestId("show-customer-metadata")).toBeInTheDocument();
+    });
+
+    it("verifies an unverified customer", async () => {
+      // Arrange
+      const onVerify = jest.fn();
+
+      renderPage({ isConfirmed: false, onVerify });
+
+      // Act
+      await userEvent.click(screen.getByTestId("verify-customer"));
+
+      // Assert
+      expect(onVerify).toHaveBeenCalledTimes(1);
+    });
+
+    it("hides the verify button when the customer is already verified", () => {
+      // Arrange / Act
+      renderPage();
+
+      // Assert
+      expect(screen.queryByTestId("verify-customer")).not.toBeInTheDocument();
     });
 
     it("renders the cogs menu with account actions", () => {
@@ -214,6 +240,14 @@ describe("CustomerDetailsPage", () => {
 
       // Assert
       expect(screen.queryByTestId("show-customer-metadata")).not.toBeInTheDocument();
+    });
+
+    it("hides the verify button", () => {
+      // Arrange / Act
+      renderPage({ isConfirmed: false });
+
+      // Assert
+      expect(screen.queryByTestId("verify-customer")).not.toBeInTheDocument();
     });
 
     it("still shows the cogs menu for the built-in Open in GraphiQL action", () => {

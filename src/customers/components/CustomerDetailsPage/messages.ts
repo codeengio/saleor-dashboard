@@ -10,6 +10,16 @@ export const messages = defineMessages({
     defaultMessage: "Edit customer metadata",
     description: "customer detail page, top-bar metadata button tooltip",
   },
+  verifyUser: {
+    id: "zyD709",
+    defaultMessage: "Verify",
+    description: "customer detail page, top-bar button, marks an unverified account as verified",
+  },
+  userVerified: {
+    id: "qpw2rP",
+    defaultMessage: "Customer verified",
+    description: "success toast after verifying a customer",
+  },
   deleteUser: {
     id: "LQg8/p",
     defaultMessage: "Delete user",

@@ -16486,6 +16486,10 @@
     "context": "dialog content",
     "string": "Select one of customer addresses or add a new address:"
   },
+  "qpw2rP": {
+    "context": "success toast after verifying a customer",
+    "string": "Customer verified"
+  },
   "qqCv2r": {
     "context": "voucher type pill amount type: fixed",
     "string": "Fixed"
@@ -19378,6 +19382,10 @@
   },
   "zxs6G3": {
     "string": "Manage how you ship out orders"
+  },
+  "zyD709": {
+    "context": "customer detail page, top-bar button, marks an unverified account as verified",
+    "string": "Verify"
   },
   "zyWNgK": {
     "context": "link to an already installed extension settings page from the install page",

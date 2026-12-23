@@ -23,6 +23,7 @@ import {
   useReferenceProductSearch,
 } from "@dashboard/searches/useReferenceSearch";
 import { type FetchMoreProps } from "@dashboard/types";
+import getAccountErrorMessage from "@dashboard/utils/errors/account";
 import createDialogActionHandlers from "@dashboard/utils/handlers/dialogActionHandlers";
 import { mapEdgesToItems } from "@dashboard/utils/maps";
 import { useMemo, useState } from "react";
@@ -32,6 +33,7 @@ import { CustomerDeleteDialog } from "../components/CustomerDeleteDialog/Custome
 import CustomerDetailsPage, {
   type CustomerDetailsPageSubmitData,
 } from "../components/CustomerDetailsPage/CustomerDetailsPage";
+import { messages as customerDetailsMessages } from "../components/CustomerDetailsPage/messages";
 import { CustomerMetadataDialog } from "../components/CustomerMetadataDialog/CustomerMetadataDialog";
 import { CustomerStatusChangeDialog } from "../components/CustomerStatusChangeDialog/CustomerStatusChangeDialog";
 import { messages as customerTypeMessages } from "../components/CustomerTypeCard/messages";
@@ -78,6 +80,8 @@ const CustomerDetailsViewInner = ({ id, params }: CustomerDetailsViewProps) => {
   });
 
   const [updateCustomer, updateCustomerOpts] = useUpdateCustomerMutation();
+  // Separate from the form save, so verifying does not show unsaved edits as saved.
+  const [verifyCustomer, verifyCustomerOpts] = useUpdateCustomerMutation();
   const [uploadFile] = useFileUploadMutation({});
   const [openModal, closeModal] = createDialogActionHandlers(
     navigate,
@@ -254,6 +258,24 @@ const CustomerDetailsViewInner = ({ id, params }: CustomerDetailsViewProps) => {
     }
   };
 
+  const handleVerify = async (): Promise<void> => {
+    const result = await verifyCustomer({
+      variables: {
+        id,
+        input: { isConfirmed: true },
+      },
+    });
+    const errors = result.data?.customerUpdate?.errors;
+
+    if (errors?.length === 0) {
+      notifyCustomerUpdate(intl.formatMessage(customerDetailsMessages.userVerified));
+      // Saleor also links earlier guest orders with the same email to the verified account.
+      await customerDetails.refetch();
+    } else if (errors) {
+      notify({ status: "error", text: getAccountErrorMessage(errors[0], intl) });
+    }
+  };
+
   const handleDeactivateConfirm = async () => {
     const result = await updateCustomer({
       variables: {
@@ -285,7 +307,10 @@ const CustomerDetailsViewInner = ({ id, params }: CustomerDetailsViewProps) => {
         customerId={id}
         customer={user}
         disabled={
-          customerDetailsLoading || updateCustomerOpts.loading || removeCustomerOpts.loading
+          customerDetailsLoading ||
+          updateCustomerOpts.loading ||
+          verifyCustomerOpts.loading ||
+          removeCustomerOpts.loading
         }
         errors={updateCustomerOpts.data?.customerUpdate.errors || []}
         fetchMoreReferenceCategories={fetchMoreReferenceCategories}
@@ -303,6 +328,7 @@ const CustomerDetailsViewInner = ({ id, params }: CustomerDetailsViewProps) => {
         saveButtonBar={updateCustomerOpts.status}
         onSubmit={handleSubmit}
         onActivateToggle={handleActivateToggle}
+        onVerify={handleVerify}
         onShowMetadata={() =>
           navigate(
             customerUrl(id, {

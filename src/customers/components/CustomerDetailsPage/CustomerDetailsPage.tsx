@@ -54,7 +54,7 @@ import { type Container, type FetchMoreProps } from "@dashboard/types";
 import { getFormErrors } from "@dashboard/utils/errors";
 import getAccountErrorMessage from "@dashboard/utils/errors/account";
 import { mapEdgesToItems } from "@dashboard/utils/maps";
-import { Box, Divider } from "@saleor/macaw-ui-next";
+import { Box, Button, Divider } from "@saleor/macaw-ui-next";
 import { Trash2, UserCheck, UserX } from "lucide-react";
 import {
   type MutableRefObject,
@@ -112,6 +112,7 @@ interface CustomerDetailsPageProps {
   onSubmit: (data: CustomerDetailsPageSubmitData) => SubmitPromise<AccountErrorFragment[]>;
   onDelete: () => void;
   onActivateToggle: () => void;
+  onVerify: () => void;
   onShowMetadata: () => void;
   referenceCategories?: ReferenceEntitiesSearch["categories"];
   referenceCollections?: ReferenceEntitiesSearch["collections"];
@@ -150,6 +151,7 @@ const CustomerDetailsPage = ({
   onSubmit,
   onDelete,
   onActivateToggle,
+  onVerify,
   onShowMetadata,
   referenceCategories = [],
   referenceCollections = [],
@@ -360,6 +362,19 @@ const CustomerDetailsPage = ({
                     title={<CustomerDetailsTitle customer={customer} />}
                     actionsGap={3}
                   >
+                    {canEditCustomers && !customer.isConfirmed && (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        onClick={onVerify}
+                        disabled={disabled}
+                        flexShrink="0"
+                        whiteSpace="nowrap"
+                        data-test-id="verify-customer"
+                      >
+                        {intl.formatMessage(messages.verifyUser)}
+                      </Button>
+                    )}
                     {canEditCustomers && (
                       <TopNav.MetadataButton
                         onClick={onShowMetadata}
